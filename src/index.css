@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background-color: #000;
+}
+
+#root {
+  display: none;
+}
+
+#game-canvas-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background-color: #1a1a2e; /* Fallback color */
+  background-image: url('/background.jpg');
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+}
+
+#game-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Core HUD styles */
+#hud {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  font-family: 'boxing-display', Impact, sans-serif;
+  z-index: 10;
+}
+
+#player-hp-container {
+  position: absolute;
+  bottom: 40px; right: 40px;
+  display: flex; align-items: center; gap: 12px;
+  flex-direction: row-reverse;
+}
+
+#player-hp-bar {
+  width: 250px; height: 24px;
+  background: rgba(0,0,0,0.6);
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+#player-hp-fill {
+  height: 100%;
+  width: 100%;
+  background: #33ff33;
+  transition: width 0.2s ease, background-color 0.2s ease;
+  border-radius: 2px;
+}
+
+#player-hp-text {
+  color: white;
+  font-size: 20px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+#opponent-hp-container {
+  position: absolute;
+  top: 40px; left: 50%;
+  transform: translateX(-50%);
+}
+
+#opponent-hp-bar {
+  width: 300px; height: 20px;
+  background: rgba(0,0,0,0.6);
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+#opponent-hp-fill {
+  height: 100%;
+  width: 100%;
+  background: #33ff33;
+  transition: width 0.15s ease, background-color 0.2s ease;
+}
+
+#ko-counter {
+  position: absolute;
+  top: 30px; right: 40px;
+  display: flex; flex-direction: column; align-items: center;
+}
+
+#ko-number {
+  font-size: 64px;
+  color: #ffd700;
+  text-shadow: 0 0 20px rgba(255,215,0,0.5), 2px 2px 4px rgba(0,0,0,0.8);
+  line-height: 1;
+}
+
+#ko-label {
+  font-size: 18px;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 4px;
+}
+
+#ko-counter.flash {
+  animation: koFlash 0.5s ease-out;
+}
+
+@keyframes koFlash {
+  0% { transform: scale(1.5); filter: brightness(2); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+
+#combo-counter {
+  position: absolute;
+  right: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+}
+
+#combo-number {
+  font-size: 48px;
+  color: #ff6600;
+  text-shadow: 0 0 15px rgba(255,102,0,0.6);
+}
+
+#hit-flash {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease-out;
+}
+
+#camera-pip {
+  position: absolute;
+  top: 20px; left: 20px;
+  width: 400px; height: 300px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  overflow: hidden;
+  opacity: 0.9;
+  z-index: 15;
+}
+
+#camera-pip video,
+#camera-pip canvas {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  /* Mirror the feed so it feels natural (left = left) */
+  transform: scaleX(-1);
+}
+
+#camera-pip canvas {
+  z-index: 1;
+}
+
+#pip-toggle {
+  position: absolute;
+  top: 4px; right: 4px;
+  z-index: 2;
+  width: 20px; height: 20px;
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+  pointer-events: all;
+  padding: 0;
+}
+
+#pip-toggle:hover {
+  background: rgba(255, 0, 0, 0.6);
+}
+
+#pip-label {
+  position: absolute;
+  bottom: 4px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  font-size: 9px;
+  font-family: monospace;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 2px;
+  pointer-events: none;
+}
+
+#game-over {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  pointer-events: all;
+}
+
+#game-over h1 {
+  font-size: 72px;
+  color: #ff3333;
+  text-shadow: 0 0 30px rgba(255,0,0,0.5);
+  margin-bottom: 20px;
+}
+
+#final-kos {
+  font-size: 96px;
+  color: #ffd700;
+}
+
+#restart-btn {
+  margin-top: 40px;
+  padding: 16px 48px;
+  font-size: 24px;
+  font-family: inherit;
+  background: #ff3333;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: transform 0.1s, background 0.2s;
+}
+
+#restart-btn:hover {
+  background: #ff5555;
+  transform: scale(1.05);
+}
+
+.hidden { display: none !important; }

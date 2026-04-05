@@ -1,0 +1,7 @@
+{
+  "name": "Shadow Boxing Arena",
+  "description": "A browser-based first-person boxing game where the player uses their webcam to throw punches and block incoming attacks in real time.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

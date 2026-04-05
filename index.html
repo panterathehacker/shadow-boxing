@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shadow Boxing Arena</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="game-canvas-container">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- HUD Overlay -->
+      <div id="hud">
+        <!-- Player HP -->
+        <div id="player-hp-container">
+          <div id="player-hp-bar">
+            <div id="player-hp-fill"></div>
+          </div>
+          <span id="player-hp-text">100</span>
+        </div>
+
+        <!-- Opponent HP (positioned via CSS at top-center) -->
+        <div id="opponent-hp-container">
+          <div id="opponent-hp-bar">
+            <div id="opponent-hp-fill"></div>
+          </div>
+        </div>
+
+        <!-- KO Counter -->
+        <div id="ko-counter">
+          <span id="ko-number">0</span>
+          <span id="ko-label">KOs</span>
+        </div>
+
+        <!-- Combo Counter -->
+        <div id="combo-counter" class="hidden">
+          <span id="combo-number">0</span>
+          <span id="combo-label">COMBO</span>
+        </div>
+
+        <!-- Hit flash overlay -->
+        <div id="hit-flash"></div>
+
+        <!-- Camera PiP -->
+        <div id="camera-pip">
+          <video id="camera-feed" autoplay playsinline muted></video>
+          <canvas id="landmark-overlay"></canvas>
+          <button id="pip-toggle" title="Toggle camera view">&times;</button>
+          <div id="pip-label">TRACKING</div>
+        </div>
+      </div>
+
+      <!-- Game Over Overlay -->
+      <div id="game-over" class="hidden">
+        <h1>KNOCKED OUT</h1>
+        <div id="final-stats">
+          <span id="final-kos">0</span> KOs
+        </div>
+        <button id="restart-btn">FIGHT AGAIN</button>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
